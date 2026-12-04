@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://payroll-calculator.onrender.com',
+  site: process.env.SITE_URL || 'https://payroll-calculator-83hz.onrender.com',
   trailingSlash: 'ignore',
   integrations: [sitemap({ filter: (page) => !page.includes('/404'), changefreq: 'monthly' })],
   build: { inlineStylesheets: 'auto' },

@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const site = {
-  url: 'https://payroll-calculator.onrender.com',
+  url: 'https://payroll-calculator-83hz.onrender.com',
   name: 'حاسبة الأجور',
   nameLatin: 'PayrollCalculator',
   publisher: 'AlfaComputers',

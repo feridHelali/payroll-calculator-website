@@ -12,7 +12,7 @@ services:
       - key: NODE_VERSION
         value: "24"
       - key: SITE_URL
-        value: https://payroll-calculator.onrender.com
+        value: https://payroll-calculator-83hz.onrender.com
     headers:
       # script-src / style-src sont verrouillés par la CSP à empreintes qu'Astro écrit dans chaque page
       # (security.csp). Les navigateurs appliquent LES DEUX politiques : cet en-tête ne fixe donc ni default-src,

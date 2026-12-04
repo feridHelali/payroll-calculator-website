@@ -4,7 +4,7 @@
 # حاسبة الأجور — website
 
 Showcase and download site for **PayrollCalculator / حاسبة الأجور**, in Arabic (RTL).
-Live at **<https://payroll-calculator.onrender.com>**. Modelled on the Justicia Assistant site. Plan:
+Live at **<https://payroll-calculator-83hz.onrender.com>**. Modelled on the Justicia Assistant site. Plan:
 `../PayrollCalculator/design_docs/09_Website_Vitrine/sprint.md`.
 
 ## 1. How it fits together
@@ -66,7 +66,8 @@ Almost everything is in **`src/config.ts`**: `site`, `release` (version, file UR
 
 ## 6. Render
 
-- CLI: `render` (`render login` once). Service created with `render services create --type static_site …`;
+- CLI: `render` (`render login` once). Service **`srv-dc9k05c0916s73chhrq0`** (`payroll-calculator`; the plain
+  name was taken, hence the `-83hz` URL), created with `render services create --type static_site …`;
   see `render deploys list <service id>` and `render services`.
 - **HTTP headers** are set on the service; `render.yaml` documents them but editing it does **not** change the live
   service by itself.
