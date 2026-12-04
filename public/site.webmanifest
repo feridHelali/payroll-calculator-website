@@ -1,0 +1,14 @@
+{
+  "name": "حاسبة الأجور — PayrollCalculator",
+  "short_name": "حاسبة الأجور",
+  "lang": "ar-TN",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f5fa",
+  "theme_color": "#1f1a2e",
+  "icons": [
+    { "src": "/brand/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import { site, contact, company, whatsappLink, messages, release } from '../config';
+---
+<footer class="footer">
+  <div class="wrap grid">
+    <div class="brand">
+      <a class="logo" href="/"><img src="/brand/icon-180.png" alt="" width="40" height="40" /><span>حاسبة الأجور</span></a>
+      <p>برنامج مكتبي يعيد بناء الأجر الخام شهراً بشهر حسب الاتفاقيات المشتركة القطاعية التونسية، يعمل دون إنترنت.</p>
+      <p class="credit">فكرة البرنامج: <strong>{site.author}</strong> <span class="ltr">({site.authorLatin})</span></p>
+    </div>
+    <div>
+      <h2>البرنامج</h2>
+      <ul>
+        <li><a href="/download/">تحميل الإصدار <span class="ltr">{release.version}</span></a></li>
+        <li><a href="/#try">جرّب الكشف الشهري</a></li>
+        <li><a href="/#data">الاتفاقيات المتوفرة</a></li>
+        <li><a href="/download/#sha">بصمات الملفات <span class="ltr">SHA-256</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>تواصل معنا</h2>
+      <ul>
+        <li><a href={whatsappLink(messages.general)} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> واتساب</a></li>
+        <li><a href={`tel:${contact.phoneHref}`}><Icon name="phone" size={16} /> <span class="ltr">{contact.phoneDisplay}</span></a></li>
+        {contact.email && <li><a href={`mailto:${contact.email}`}><Icon name="mail" size={16} /> <span class="ltr">{contact.email}</span></a></li>}
+        <li><a href="/contact/"><Icon name="message" size={16} /> أرسل ملاحظاتك</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© 2026 <span class="ltr">{site.publisher}</span> — جميع الحقوق محفوظة.</p>
+    <p class="ltr">{company.legalName} · RNE {company.rne} · MF {company.taxId}</p>
+    <p><a href="/legal/">البيانات القانونية والخصوصية</a></p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--night); color: #cfc9dc; padding-block: 56px 28px; }
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font: 700 1.35rem/1 var(--display); margin-bottom: 12px; }
+  .logo img { border-radius: 8px; }
+  .brand p { font-size: var(--t-sm); max-width: 42ch; }
+  .credit { margin-top: 10px; color: #e9e5f2; }
+  h2 { font: 600 var(--t-sm)/1.4 var(--body); color: #fff; margin-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--t-sm); }
+  a { color: #cfc9dc; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  a:hover { color: #fff; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--night-3); font-size: var(--t-xs); color: #9b94ad; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; gap: 28px; } .footer { padding-bottom: 90px; } }
+</style>

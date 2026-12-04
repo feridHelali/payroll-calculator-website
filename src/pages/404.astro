@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="الصفحة غير موجودة — حاسبة الأجور" description="الصفحة المطلوبة غير موجودة." path="/404" noindex>
+  <Nav />
+  <main id="contenu" class="section">
+    <div class="wrap box">
+      <p class="code ltr">404</p>
+      <h1>هذه الصفحة غير موجودة</h1>
+      <p>ربما تغيّر الرابط. يمكنك العودة إلى الصفحة الرئيسية أو تحميل البرنامج مباشرة.</p>
+      <p class="actions"><a class="btn btn-primary" href="/">الصفحة الرئيسية</a> <a class="btn btn-ghost" href="/download/">تحميل البرنامج</a></p>
+    </div>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .box { display: grid; gap: 16px; justify-items: start; min-height: 45vh; align-content: center; }
+  .code { font: 700 4rem/1 var(--figures); background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>

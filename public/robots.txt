@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://payroll-calculator.onrender.com/sitemap-index.xml

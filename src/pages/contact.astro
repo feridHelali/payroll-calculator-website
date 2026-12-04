@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { contact, whatsappLink, mailLink, messages } from '../config';
+const topics = [
+  { icon: 'key', title: 'رقم ترخيص', text: 'للخبراء والمحامين الراغبين في تجربة النسخة 1.0.0.', msg: messages.serial },
+  { icon: 'book', title: 'نصوص الاتفاقيات', text: 'ملفات PDF من الرائد الرسمي لاتفاقية أو ملحق غير متوفر.', msg: messages.agreements },
+  { icon: 'info', title: 'خلل أو ملاحظة', text: 'في جدول أو منحة أو في الحساب: من «حول البرنامج» انسخ المعلومات وألصقها في رسالتك.', msg: messages.feedback },
+  { icon: 'tool', title: 'مساعدة في التثبيت', text: 'التحذير من Windows، رقم الترخيص، أول دخول.', msg: messages.install },
+];
+---
+<Base title="تواصل معنا — حاسبة الأجور" description="رقم ترخيص، نصوص اتفاقيات، ملاحظة أو مساعدة في التثبيت: تواصل مع فريق حاسبة الأجور." path="/contact/">
+  <Nav />
+  <main id="contenu" class="section">
+    <div class="wrap">
+      <div class="intro">
+        <div class="rule" aria-hidden="true"></div>
+        <h1>تواصل معنا</h1>
+        <p>نقرأ كل الرسائل ونرد عليها. اختر موضوعك، تُفتح محادثة واتساب برسالة جاهزة.</p>
+      </div>
+      <div class="topics">
+        {topics.map((t) => (
+          <a class="topic" href={whatsappLink(t.msg)} target="_blank" rel="noopener">
+            <span class="ic"><Icon name={t.icon} size={22} /></span>
+            <h2>{t.title}</h2>
+            <p>{t.text}</p>
+            <span class="go"><Icon name="whatsapp" size={16} /> واتساب <Icon name="arrowLeft" size={16} /></span>
+          </a>
+        ))}
+      </div>
+      <div class="direct">
+        <p>أو مباشرة:</p>
+        <a class="btn btn-ghost" href={`tel:${contact.phoneHref}`}><Icon name="phone" size={18} /> <span class="ltr">{contact.phoneDisplay}</span></a>
+        {contact.email && <a class="btn btn-ghost" href={mailLink('حاسبة الأجور')}><Icon name="mail" size={18} /> <span class="ltr">{contact.email}</span></a>}
+        <p class="who">AlfaComputers — <span class="ltr">{contact.person}</span></p>
+      </div>
+      <p class="warn note-box"><Icon name="lock" size={18} /><span>لا ترسل بيانات شخصية لعمال حقيقيين في رسائلك: وصف المشكلة بأرقام الجدول يكفي.</span></p>
+    </div>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .intro { display: grid; gap: 14px; max-width: 64ch; margin-bottom: 32px; }
+  h1 { font-size: var(--t-2xl); line-height: 1.2; }
+  .intro p { color: var(--ink-2); }
+  .topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .topic { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: var(--radius-m); background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .topic:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .topic h2 { font-size: var(--t-lg); }
+  .topic p { color: var(--ink-2); font-size: var(--t-sm); }
+  .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-tint); color: var(--accent); }
+  .go { display: inline-flex; align-items: center; gap: 6px; color: var(--wa); font-weight: 600; font-size: var(--t-sm); margin-top: 6px; }
+  .direct { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 32px; }
+  .direct p { color: var(--muted); font-size: var(--t-sm); }
+  .who { flex-basis: 100%; }
+  .warn { margin-top: 24px; max-width: 70ch; }
+  @media (max-width: 960px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .topics { grid-template-columns: 1fr; } }
+</style>

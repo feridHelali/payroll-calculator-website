@@ -1,0 +1,33 @@
+---
+import { faqs } from '../lib/faqs';
+---
+<section class="section section-alt" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="faq-title">أسئلة شائعة</h2>
+      <p>سؤال آخر؟ <a href="/contact/">تواصل معنا</a>.</p>
+    </div>
+    <div class="list">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <div class="answer"><p set:html={f.a} /></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .list { border-top: 1px solid var(--line-strong); }
+  details { border-bottom: 1px solid var(--line-strong); }
+  summary { list-style: none; cursor: pointer; padding: 18px 0; padding-inline-end: 40px; position: relative; font: 600 var(--t-md)/1.6 var(--body); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; position: absolute; inset-inline-end: 6px; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  summary:hover { color: var(--accent-deep); }
+  .answer { padding: 0 0 20px; color: var(--ink-2); max-width: 70ch; }
+  .answer :global(a) { color: var(--accent-deep); font-weight: 600; }
+  @media (max-width: 860px) { .faq-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

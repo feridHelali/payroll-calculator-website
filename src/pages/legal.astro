@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site, contact, company } from '../config';
+---
+<Base title="البيانات القانونية والخصوصية — حاسبة الأجور" description="ناشر الموقع، الملكية الفكرية، رخصة الاستعمال والخصوصية." path="/legal/">
+  <Nav />
+  <main id="contenu" class="section">
+    <article class="wrap doc">
+      <h1>البيانات القانونية والخصوصية</h1>
+      <h2>الناشر والملكية الفكرية</h2>
+      <p>برنامج «حاسبة الأجور — <span class="ltr">PayrollCalculator</span>» وهذا الموقع ملك لـ <strong class="ltr">{site.publisher}</strong>، التي تحتفظ بكل حقوق الملكية الفكرية عليهما.</p>
+      <table class="id">
+        <tbody>
+          <tr><th>الاسم التجاري</th><td class="ltr">{company.legalName}</td></tr>
+          <tr><th>الشكل القانوني</th><td>{company.form} — {company.owner} (<span class="ltr">{company.ownerLatin}</span>)</td></tr>
+          <tr><th>المعرف الوحيد (السجل الوطني للمؤسسات)</th><td class="ltr">{company.rne}</td></tr>
+          <tr><th>المعرف الجبائي</th><td class="ltr">{company.taxId}</td></tr>
+          <tr><th>مقر النشاط</th><td>{company.address}</td></tr>
+          <tr><th>التواصل</th><td><span class="ltr">{contact.phoneDisplay}</span>{contact.email && <> — <span class="ltr">{contact.email}</span></>}</td></tr>
+        </tbody>
+      </table>
+      <p>فكرة البرنامج: <strong>{site.author}</strong> (<span class="ltr">{site.authorLatin}</span>).</p>
+      <h2>رخصة الاستعمال</h2>
+      <p>يتطلب استعمال البرنامج رقم ترخيص تسلّمه <span class="ltr">{site.publisher}</span>. يُمنع بيع البرنامج أو توزيع أرقام الترخيص أو تعديله أو تفكيكه دون إذن كتابي.</p>
+      <p>البرنامج أداة حساب مساعدة: يعيد بناء الأجر الخام وفق الجداول المسجّلة فيه، ولا يعوّض رأي الخبير ولا النصوص الرسمية. قيم الإصدار <span class="ltr">1.0.0</span> نُقلت من صور صفحات الرائد الرسمي وهي قيد المراجعة، ويبقى المستعمل مسؤولاً عن التحقق من الأرقام التي يقدّمها.</p>
+      <h2>الخصوصية</h2>
+      <ul>
+        <li><strong>البرنامج</strong> يحفظ كل البيانات في قاعدة محلية على حاسوب المستعمل، ولا يرسل أي معلومة إلى الإنترنت.</li>
+        <li><strong>هذا الموقع</strong> لا يستعمل كعكات (cookies) ولا أدوات تتبع أو إحصاء، ولا يحمّل خطوطاً أو نصوصاً من مواقع أخرى. الحساب التجريبي يجري في متصفحك فقط.</li>
+        <li><strong>التواصل</strong> يتم عبر واتساب أو الهاتف، خارج هذا الموقع.</li>
+        <li><strong>ملفات التحميل</strong> مستضافة على GitHub (إصدارات المستودع العمومي للموقع).</li>
+      </ul>
+    </article>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .doc { max-width: 78ch; display: grid; gap: 14px; }
+  h1 { font-size: var(--t-xl); }
+  h2 { font-size: var(--t-lg); margin-top: 18px; }
+  p, li { color: var(--ink-2); }
+  .id { border-collapse: collapse; width: 100%; font-size: var(--t-sm); background: var(--surface); }
+  .id th, .id td { border: 1px solid var(--line); padding: 8px 12px; text-align: start; vertical-align: top; }
+  .id th { background: var(--tint); font-weight: 600; width: 40%; }
+  ul { display: grid; gap: 8px; padding-inline-start: 22px; margin: 0; }
+</style>

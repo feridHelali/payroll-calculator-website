@@ -1,0 +1,164 @@
+---
+// Sections calmes de l'accueil : comment ça marche, données livrées, confidentialité, étapes, feuille de route, équipe.
+import Icon from './Icon.astro';
+import { agreements } from '../lib/agreements';
+import { team, release, whatsappLink, messages } from '../config';
+const withData = agreements.filter((a) => a.data);
+const named = agreements.filter((a) => !a.data);
+const initials = (n: string) => n.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+const how = [
+  { icon: 'scale', title: 'الاتفاقية', text: 'اختر الاتفاقية المشتركة القطاعية التي تحكم المؤسسة.' },
+  { icon: 'table', title: 'جدول الأجور', text: 'الجدول (بالساعة أو بالشهر) بنسخه المتعاقبة، والصنف والدرجة عند الانتداب.' },
+  { icon: 'folder', title: 'القضية', text: 'العامل، تاريخ الانتداب وتاريخ انتهاء العمل، والمنح المستحقة له.' },
+  { icon: 'calculator', title: 'الكشف الشهري', text: 'كل شهر: الجدول النافذ، الدرجة، الأجر الأساسي، كل منحة، والمجموع. ثم تصدير CSV.' },
+];
+---
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="how-title">كيف يعمل</h2>
+      <p>أربع خطوات من نص الاتفاقية إلى الكشف. البرنامج يختار لكل شهر الجدول والمنح السارية في ذلك التاريخ.</p>
+    </div>
+    <ol class="how">
+      {how.map((h, i) => (
+        <li>
+          <span class="ic"><Icon name={h.icon} size={22} /></span>
+          <span class="n ltr">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{h.title}</h3>
+          <p>{h.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" id="data" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="data-title">الاتفاقيات في الإصدار <span class="ltr">{release.version}</span></h2>
+      <p>عشرون اتفاقية مسجّلة. اثنتان مرفقتان بجداولهما ومنحهما، للاطلاع فقط في البرنامج. للبقية، أدخل الجداول بنفسك أو استوردها من CSV — أو أرسل إلينا نصوصها.</p>
+    </div>
+    <div class="shipped">
+      {withData.map((a) => (
+        <article><Icon name="check" size={20} /><div><h3>{a.name}</h3><p>{a.data}</p></div></article>
+      ))}
+    </div>
+    <ul class="named" aria-label="اتفاقيات مسجّلة بأسمائها">{named.map((a) => <li>{a.name}</li>)}</ul>
+    <p class="cta-line"><a class="btn btn-wa" href={whatsappLink(messages.agreements)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} class="wa-dot" /> لديّ نصوص اتفاقيات أخرى</a></p>
+  </div>
+</section>
+
+<section class="section" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="privacy-title">ملفات العمال تبقى عندك</h2>
+      <p>لا حساب على الإنترنت، لا خادم، لا إحصائيات استعمال.</p>
+    </div>
+    <ul class="privacy">
+      <li><Icon name="lock" size={22} /><div><strong>قاعدة بيانات محلية</strong><span>ملف واحد <span class="ltr">data\payroll.db</span> بجانب البرنامج، تحميه كلمات العبور.</span></div></li>
+      <li><Icon name="offline" size={22} /><div><strong>دون إنترنت</strong><span>التثبيت والتفعيل والاستعمال: كل شيء يعمل دون اتصال.</span></div></li>
+      <li><Icon name="shield" size={22} /><div><strong>نسخة احتياطية آلية</strong><span>قبل كل تحديث لقاعدة البيانات، في <span class="ltr">data\backups</span>.</span></div></li>
+      <li><Icon name="info" size={22} /><div><strong>هذا الموقع أيضاً</strong><span>لا كعكات (cookies)، لا تتبّع، ولا خطوط أو نصوص من مواقع أخرى.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="steps" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="steps-title">ثلاث خطوات للبدء</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>حمّل البرنامج</h3><p>ملف تثبيت واحد ({release.setup.sizeLabel}) لـ Windows 10 أو 11. لا يحتاج إلى .NET ولا إلى أي برنامج آخر.</p></li>
+      <li><span class="num">2</span><h3>ثبّته دون صلاحيات المسؤول</h3><p>في مجلد المستخدم، مع اختصار في قائمة البداية. التحديث فوق النسخة القديمة يحفظ بياناتك.</p></li>
+      <li><span class="num">3</span><h3>أدخل رقم الترخيص</h3><p>مرة واحدة، ثم ادخل بالحساب <span class="ltr figures">admin</span> واختر كلمة عبور جديدة.</p></li>
+    </ol>
+    <p class="cta-line"><a class="btn btn-primary" href="/download/"><Icon name="download" size={18} /> صفحة التحميل وطريقة التثبيت</a></p>
+  </div>
+</section>
+
+<section class="section" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="roadmap-title">ما الذي يأتي بعد؟</h2>
+      <p>الإصدار <span class="ltr">{release.version}</span> نسخة أولى بين يدي الخبير للتجربة والمصادقة على طريقة الحساب.</p>
+    </div>
+    <ul class="roadmap">
+      <li class="done"><strong>متوفر</strong> الاتفاقيات، جداول الأجور ونسخها، المنح، القضايا، الكشف الشهري وتصديره، المستخدمون، الترخيص، المثبّت.</li>
+      <li><strong>قيد المراجعة</strong> مصادقة الخبير على الجداول وعلى قاعدة الترقية وعدد أيام العمل (26 يوماً لنظام 48 ساعة، 22 لنظام 40 ساعة).</li>
+      <li><strong>قريباً</strong> تجميع نصوص كل الاتفاقيات وملاحقها، وسلسلة آلية تحوّلها إلى جداول جاهزة في البرنامج.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="team-title">من وراء البرنامج</h2>
+      <p>فكرة من الميدان، وتطوير محترف.</p>
+    </div>
+    <div class="team">
+      {team.map((p) => (
+        <article>
+          <span class="mono" aria-hidden="true">{initials(p.latin)}</span>
+          <div>
+            <h3>{p.name}</h3>
+            <p class="latin ltr">{p.latin}</p>
+            <p class="role">{p.role}</p>
+            {p.line && <p class="line">«{p.line}»</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: h; }
+  .how li { position: relative; display: grid; gap: 8px; align-content: start; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); }
+  .how li:not(:last-child)::after { content: '←'; position: absolute; inset-inline-end: -16px; top: 34px; color: var(--magenta); font-weight: 700; }
+  .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-tint); color: var(--accent); }
+  .n { position: absolute; top: 18px; inset-inline-end: 20px; font: 500 .85rem/1 var(--figures); color: var(--muted); }
+  .how p { color: var(--ink-2); font-size: var(--t-sm); }
+
+  .shipped { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .shipped article { display: flex; gap: 14px; padding: 20px; border-radius: var(--radius-m); background: var(--paper); border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); }
+  .shipped :global(svg) { color: var(--green); flex: none; margin-top: 6px; }
+  .shipped p { color: var(--ink-2); font-size: var(--t-sm); }
+  .named { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .named li { font-size: var(--t-xs); padding: 5px 12px; border-radius: 999px; background: var(--tint); color: var(--ink-2); border: 1px solid var(--line); }
+  .cta-line { margin-top: 26px; }
+
+  .privacy { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .privacy li { display: flex; gap: 14px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); }
+  .privacy li > :global(svg) { color: var(--green); flex: none; margin-top: 4px; }
+  .privacy li div { display: grid; gap: 2px; }
+  .privacy li div > span { color: var(--ink-2); font-size: var(--t-sm); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .steps li { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: var(--radius-m); background: var(--paper); border: 1px solid var(--line); }
+  .num { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font: 700 1.1rem/1 var(--figures); }
+  .steps p { color: var(--ink-2); font-size: var(--t-sm); }
+
+  .roadmap { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 82ch; }
+  .roadmap li { padding: 14px 18px; border-radius: var(--radius-m); background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--line-strong); font-size: var(--t-sm); }
+  .roadmap li.done { border-inline-start-color: var(--green); }
+  .roadmap strong { margin-inline-end: 8px; }
+
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .team article { display: flex; gap: 18px; align-items: center; padding: 22px; border-radius: var(--radius-m); background: var(--paper); border: 1px solid var(--line); }
+  .mono { width: 80px; height: 80px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--brand-gradient); color: #fff; font: 600 1.4rem/1 var(--figures); direction: ltr; }
+  .latin { color: var(--muted); font-size: var(--t-sm); }
+  .role { color: var(--accent-deep); font-weight: 600; font-size: var(--t-sm); }
+  .line { color: var(--ink-2); font-size: var(--t-sm); margin-top: 6px; }
+
+  @media (max-width: 960px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how li::after { display: none; } }
+  @media (max-width: 860px) { .privacy, .steps, .team, .shipped { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .how { grid-template-columns: 1fr; } }
+</style>

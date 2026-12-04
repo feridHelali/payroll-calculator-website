@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+const facts = [
+  { value: '20', label: 'اتفاقية مشتركة قطاعية مسجّلة' },
+  { value: '12', label: 'جدول أجور مرفق بالبرنامج' },
+  { value: '11', label: 'منحة بمراجعها من الرائد الرسمي' },
+  { value: '0', label: 'اتصال بالإنترنت مطلوب' },
+];
+const pains = [
+  { before: 'البحث في أعداد الرائد الرسمي عن جدول الأجور الساري في كل سنة من مدة العمل.', after: 'الجداول مسجّلة بتواريخ سريانها: لكل شهر يُطبَّق الجدول النافذ آلياً.' },
+  { before: 'حساب الترقية في الدرجات يدوياً، والخطأ في سنة واحدة يُفسد كل الأشهر التي تليها.', after: 'الدرجة تُحتسب من الأقدمية الفعلية في كل درجة، والدرجة الأخيرة سقف.' },
+  { before: 'جداول Excel متفرقة لا يُعرف مصدر أرقامها عند المناقشة أمام المحكمة.', after: 'لكل جدول ولكل منحة مرجعها: الملحق، عدد الرائد الرسمي، الصفحة والفصل.' },
+  { before: 'أشهر بلا جدول أو خانات فارغة تُملأ بالتقدير.', after: 'النقص يُعلَن ولا يُخمَّن: الشهر الذي لا جدول له يظهر دون مبلغ ومع تنبيه.' },
+];
+const features = [
+  { icon: 'table', title: 'جداول الأجور', text: 'أصناف × درجات، بالساعة أو بالشهر، لنظام 48 أو 40 ساعة، بنسخ مؤرخة تتعاقب. استيراد كل جدول من ملف CSV.' },
+  { icon: 'coins', title: 'المنح', text: 'مبالغ مؤرخة: شهرية، بالساعة، باليوم، أو نسبة من الأجر الأساسي، مع شروط استحقاقها ومصدرها.' },
+  { icon: 'folder', title: 'القضايا', text: 'العامل، مدة عمله، الاتفاقية والجدول والصنف والدرجة الأولى، والمنح المستحقة له.' },
+  { icon: 'calculator', title: 'الكشف الشهري', text: 'الأجر الأساسي وكل منحة شهراً بشهر، مع الترقية والأشهر المنقوصة والمجاميع. تصدير CSV بعمود لكل منحة.' },
+  { icon: 'users', title: 'المستخدمون', text: 'دخول بكلمة عبور، تغيير إجباري عند أول دخول، قفل بعد خمس محاولات فاشلة.' },
+  { icon: 'shield', title: 'بياناتك في مأمن', text: 'قاعدة بيانات محلية في مجلد data بجانب البرنامج، ونسخة احتياطية آلية قبل كل تحديث.' },
+];
+---
+<section class="facts" aria-label="أرقام">
+  <div class="wrap facts-grid">{facts.map((f) => <div><strong class="ltr">{f.value}</strong><span>{f.label}</span></div>)}</div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="features-title">من أكوام الرائد الرسمي إلى كشف يُناقَش أمام المحكمة</h2>
+      <p>بعد الطرد، يحتاج العامل ومحاميه والخبير العدلي إلى رقم واحد موثّق: ما كان يجب أن يتقاضاه كل شهر. هذا ما يبنيه البرنامج.</p>
+    </div>
+    <div class="pains">
+      {pains.map((p) => (
+        <article>
+          <p class="before"><span>دون البرنامج</span>{p.before}</p>
+          <p class="after"><span>مع حاسبة الأجور</span>{p.after}</p>
+        </article>
+      ))}
+    </div>
+    <div class="features">
+      {features.map((f) => (
+        <article>
+          <span class="ic"><Icon name={f.icon} size={24} /></span>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .facts { background: var(--night); color: #e9e5f2; }
+  .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-block: 26px; }
+  .facts-grid div { display: grid; gap: 2px; text-align: center; }
+  .facts-grid strong { font: 700 2rem/1.1 var(--figures); color: #fff; }
+  .facts-grid span { font-size: var(--t-sm); color: #cfc9dc; }
+  @media (max-width: 700px) { .facts-grid { grid-template-columns: repeat(2, 1fr); } }
+  .pains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
+  .pains article { display: grid; border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--line-strong); background: var(--surface); }
+  .pains p { padding: 14px 18px; font-size: var(--t-sm); display: grid; gap: 4px; }
+  .pains span { font-size: var(--t-xs); font-weight: 700; }
+  .before { color: var(--muted); background: #faf9fc; }
+  .after { border-top: 1px dashed var(--line-strong); }
+  .after span { color: var(--accent); }
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .features article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 22px; display: grid; gap: 8px; align-content: start; }
+  .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-tint); color: var(--accent); }
+  .features p { color: var(--ink-2); font-size: var(--t-sm); }
+  @media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pains { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+</style>

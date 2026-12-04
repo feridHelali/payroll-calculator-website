@@ -1,0 +1,156 @@
+---
+// Démo interactive : le kشف شهري dans le navigateur, avec les vraies grilles mensuelles de l'avenant 18.
+// Sans JavaScript, le tableau rendu au build (valeurs par défaut) reste lisible.
+import Icon from './Icon.astro';
+import raw from '../data/clothing.json';
+import { buildLedger, formatMillimes, monthLabel, type DemoData } from '../lib/ledger';
+const data = raw as DemoData;
+const cats = data.versions[0].categories.map((c) => c.label);
+const degrees = data.versions[0].degrees;
+const defaults = { category: '5', initialDegree: 1, start: '2024-01', end: '2026-12', primes: data.primes.filter((p) => !p.appliesTo || p.appliesTo === 'أعوان التنفيذ والتسيير').map((p) => p.name) };
+const initial = buildLedger(data, defaults);
+const months: string[] = [];
+for (let y = 2024; y <= 2026; y++) for (let m = 1; m <= 12; m++) months.push(`${y}-${String(m).padStart(2, '0')}`);
+---
+<section class="section section-alt" id="try" aria-labelledby="try-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="try-title">جرّب: الكشف الشهري في متصفحك</h2>
+      <p>جدول الأجور الشهري لـ{data.agreement} (الملحق التعديلي عدد {data.rider})، كما هو مرفق بالبرنامج. اختر الصنف والدرجة والمدة والمنح.</p>
+    </div>
+
+    <form class="demo" data-demo>
+      <div class="controls">
+        <div class="field">
+          <label for="d-cat">الصنف</label>
+          <select class="input" id="d-cat" name="category">{cats.map((c) => <option selected={c === defaults.category}>{c}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="d-deg">الدرجة عند الانتداب</label>
+          <select class="input" id="d-deg" name="degree">{degrees.map((d) => <option value={d.number} selected={d.number === defaults.initialDegree}>{d.number}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="d-start">من</label>
+          <select class="input" id="d-start" name="start">{months.map((m) => <option value={m} selected={m === defaults.start}>{monthLabel(m)}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="d-end">إلى</label>
+          <select class="input" id="d-end" name="end">{months.map((m) => <option value={m} selected={m === defaults.end}>{monthLabel(m)}</option>)}</select>
+        </div>
+        <fieldset class="primes">
+          <legend>المنح الشهرية</legend>
+          {data.primes.map((p, i) => (
+            <label class="check">
+              <input type="checkbox" name="prime" value={p.name} checked={defaults.primes.includes(p.name)} />
+              <span>{p.name}{p.conditions && <small>{p.conditions}</small>}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+
+      <div class="result">
+        <div class="summary" aria-live="polite">
+          <div><span>الأجر الخام الجملي</span><strong class="figures" data-total>{formatMillimes(initial.total)}</strong><em>د.ت</em></div>
+          <div><span>منه الأجر الأساسي</span><strong class="figures small" data-base>{formatMillimes(initial.totalBase)}</strong></div>
+          <div><span>عدد الأشهر</span><strong class="figures small" data-months>{initial.rows.length}</strong></div>
+          <button class="btn btn-ghost" type="button" data-csv><Icon name="download" size={18} /> CSV</button>
+        </div>
+        <div class="window table-wrap">
+          <div class="window-bar"><img src="/brand/icon-32.png" alt="" width="16" height="16" /> الكشف الشهري للأجر والمنح<span class="ctrl">— ▢ ✕</span></div>
+          <div class="scroll" tabindex="0" aria-label="جدول الكشف الشهري">
+            <table data-table>
+              <thead><tr><th>الشهر</th><th>الدرجة</th><th>الأساسي</th>{initial.primeNames.map((n) => <th>{n}</th>)}<th>الخام</th></tr></thead>
+              <tbody>
+                {initial.rows.map((r, i) => (
+                  <tr class={i > 0 && r.degree !== initial.rows[i - 1].degree ? 'up' : ''}>
+                    <td>{monthLabel(r.month)}</td><td class="figures">{r.degree}</td><td class="figures">{r.base === null ? '—' : formatMillimes(r.base)}</td>
+                    {r.primes.map((v) => <td class="figures">{v === null ? '—' : formatMillimes(v)}</td>)}
+                    <td class="figures strong">{r.total === null ? '—' : formatMillimes(r.total)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-box"><Icon name="info" size={18} /><span><strong>معاينة مبسّطة:</strong> أشهر كاملة، والجدول الشهري فقط. البرنامج يحتسب أيضاً الأشهر المنقوصة، الجداول بالساعة، المنح اليومية والنسبية، ويحفظ القضايا. الأرقام نُقلت من صور صفحات الرائد الرسمي وهي قيد المراجعة من الخبير.</span></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import raw from '../data/clothing.json';
+  import { buildLedger, formatMillimes, monthLabel, ledgerCsv, type DemoData, type Ledger } from '../lib/ledger';
+  const data = raw as DemoData;
+  const form = document.querySelector<HTMLFormElement>('[data-demo]');
+  if (form) {
+    const $ = <T extends Element>(s: string) => form.querySelector<T>(s)!;
+    const table = $<HTMLTableElement>('[data-table]');
+    let current: Ledger | null = null;
+    const td = (text: string, cls = '') => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; };
+    const money = (v: number | null) => (v === null ? '—' : formatMillimes(v));
+    const render = () => {
+      const fd = new FormData(form);
+      let start = String(fd.get('start')), end = String(fd.get('end'));
+      if (end < start) { [start, end] = [end, start]; }
+      current = buildLedger(data, { category: String(fd.get('category')), initialDegree: Number(fd.get('degree')), start, end, primes: fd.getAll('prime').map(String) });
+      const head = document.createElement('tr');
+      for (const h of ['الشهر', 'الدرجة', 'الأساسي', ...current.primeNames, 'الخام']) { const th = document.createElement('th'); th.textContent = h; head.append(th); }
+      table.tHead!.replaceChildren(head);
+      const body = document.createDocumentFragment();
+      current.rows.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        if (i > 0 && r.degree !== current!.rows[i - 1].degree) tr.className = 'up';
+        tr.append(td(monthLabel(r.month)), td(String(r.degree ?? '—'), 'figures'), td(money(r.base), 'figures'), ...r.primes.map((v) => td(money(v), 'figures')), td(money(r.total), 'figures strong'));
+        body.append(tr);
+      });
+      table.tBodies[0].replaceChildren(body);
+      $('[data-total]').textContent = formatMillimes(current.total);
+      $('[data-base]').textContent = formatMillimes(current.totalBase);
+      $('[data-months]').textContent = String(current.rows.length);
+    };
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    $('[data-csv]').addEventListener('click', () => {
+      if (!current) render();
+      const blob = new Blob(['﻿' + ledgerCsv(current!)], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kashf-shahri-demo.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    render();
+  }
+</script>
+
+<style>
+  .demo { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .controls { display: grid; gap: 14px; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m); position: sticky; top: 90px; }
+  .primes { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  legend { font-weight: 600; font-size: var(--t-sm); margin-bottom: 6px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: var(--t-sm); cursor: pointer; }
+  .check input { margin-top: 6px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+  .check small { display: block; color: var(--muted); font-size: var(--t-xs); line-height: 1.5; }
+  .result { display: grid; gap: 16px; min-width: 0; }
+  .summary { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-end; padding: 18px 20px; border-radius: var(--radius-m); background: var(--night); color: #cfc9dc; }
+  .summary div { display: grid; gap: 2px; }
+  .summary span { font-size: var(--t-xs); }
+  .summary strong { font: 700 2rem/1.1 var(--figures); color: #fff; }
+  .summary strong.small { font-size: 1.15rem; color: #e9e5f2; }
+  .summary div:first-child { grid-template-columns: auto auto; column-gap: 8px; align-items: baseline; }
+  .summary div:first-child span { grid-column: 1 / -1; }
+  .summary em { font-style: normal; color: var(--amber); font-weight: 600; }
+  .summary .btn { margin-inline-start: auto; min-height: 40px; padding: 8px 14px; color: #fff; border-color: rgba(255,255,255,.3); }
+  .summary .btn:hover { border-color: var(--amber); color: var(--amber); }
+  .scroll { max-height: 460px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  th { position: sticky; top: 0; background: var(--tint); color: var(--ink-2); font-weight: 600; text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.figures { text-align: end; }
+  tr.up td { background: #fff7ec; }
+  td.strong { font-weight: 600; color: var(--accent-deep); }
+  @media (max-width: 900px) { .demo { grid-template-columns: minmax(0, 1fr); } .controls { position: static; grid-template-columns: 1fr 1fr; } .primes { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .controls { grid-template-columns: 1fr; } }
+</style>

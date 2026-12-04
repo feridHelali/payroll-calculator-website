@@ -1,0 +1,43 @@
+# Documentation du service Render (créé avec la CLI : render services create …). Modifier ce fichier ne change PAS le
+# service en ligne : mettre aussi à jour le tableau de bord Render (ou l'API), notamment les en-têtes.
+services:
+  - type: web
+    runtime: static
+    name: payroll-calculator
+    branch: main
+    buildCommand: npm ci && npm test && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SITE_URL
+        value: https://payroll-calculator.onrender.com
+    headers:
+      # script-src / style-src sont verrouillés par la CSP à empreintes qu'Astro écrit dans chaque page
+      # (security.csp). Les navigateurs appliquent LES DEUX politiques : cet en-tête ne fixe donc ni default-src,
+      # ni script-src, ni style-src.
+      - path: /*
+        name: Content-Security-Policy
+        value: "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
