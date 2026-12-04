@@ -27,13 +27,13 @@ export const release = {
     url: `${releases}/PayrollCalculator-Setup.exe`,
     file: 'PayrollCalculator-Setup.exe',
     sizeLabel: '49 م.ب',
-    sha256: '9fea4ba010b842bfc8e9e8f483291bf355a888e99007ad7462a7e804628eb378',
+    sha256: 'beba15eaf199f81cf95ad4684b1eb926b95a9885db57c4b65f6ff0c614eb4304',
   },
   portable: {
     url: `${releases}/PayrollCalculator-Portable.zip`,
     file: 'PayrollCalculator-Portable.zip',
     sizeLabel: '68 م.ب',
-    sha256: 'cbc5f8d77eb380cd9811a60b89af9a9d479f50c4c500a4e4bf0dcafc076a3073',
+    sha256: 'b26ff7e56f947d9b531ff015a55c3cebdbbb29f26234a401f31e896d0bf6444f',
   },
   sums: `${releases}/SHA256SUMS.txt`,
 };
@@ -54,7 +54,7 @@ export const contact = {
   whatsapp: '21622457916',
   phoneDisplay: '+216 22 45 79 16',
   phoneHref: '+21622457916',
-  email: '', // TODO: البريد العام للتواصل (مخفي ما دام فارغاً)
+  email: 'helaliferid@gmail.com', // publié à la demande du propriétaire (2026-12-04)
 };
 
 export function whatsappLink(message: string): string {
@@ -73,6 +73,7 @@ export const messages = {
 };
 
 export const team = [
-  { name: 'لزهر اللطاوي', latin: 'Lazhar LATAOUI', role: 'صاحب فكرة البرنامج', line: '' },
-  { name: 'AlfaComputers', latin: 'Ferid HELALI', role: 'التطوير والملكية الفكرية والدعم', line: 'نطوّر البرنامج ونرافق مستعمليه في التثبيت والتفعيل والتحديث.' },
+  // Courriels publiés à la demande du propriétaire (2026-12-04), les mêmes que sur le site Justicia.
+  { name: 'لزهر اللطاوي', latin: 'Lazhar LATAOUI', role: 'صاحب فكرة البرنامج', line: '', email: 'chadiadem@gmail.com' },
+  { name: 'AlfaComputers', latin: 'Ferid HELALI', role: 'التطوير والملكية الفكرية والدعم', line: 'نطوّر البرنامج ونرافق مستعمليه في التثبيت والتفعيل والتحديث.', email: 'helaliferid@gmail.com' },
 ];

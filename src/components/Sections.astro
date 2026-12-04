@@ -112,6 +112,7 @@ const how = [
             <p class="latin ltr">{p.latin}</p>
             <p class="role">{p.role}</p>
             {p.line && <p class="line">«{p.line}»</p>}
+            {p.email && <p class="mail"><a href={`mailto:${p.email}`}><Icon name="mail" size={15} /> <span class="ltr">{p.email}</span></a></p>}
           </div>
         </article>
       ))}
@@ -157,6 +158,9 @@ const how = [
   .latin { color: var(--muted); font-size: var(--t-sm); }
   .role { color: var(--accent-deep); font-weight: 600; font-size: var(--t-sm); }
   .line { color: var(--ink-2); font-size: var(--t-sm); margin-top: 6px; }
+  .mail { margin-top: 8px; font-size: var(--t-sm); }
+  .mail a { color: var(--accent-deep); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .mail a:hover { text-decoration: underline; }
 
   @media (max-width: 960px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how li::after { display: none; } }
   @media (max-width: 860px) { .privacy, .steps, .team, .shipped { grid-template-columns: 1fr; } }
